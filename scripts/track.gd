@@ -254,9 +254,7 @@ func _build_shared() -> void:
 	_font_tag = _load_title_font()
 
 func _load_title_font() -> Font:
-	var fallback := SystemFont.new()
-	fallback.font_names = PackedStringArray(["Consolas", "Cascadia Mono", "Arial Black", "Microsoft YaHei UI"])
-	fallback.font_weight = 900
+	var fallback: Font = AiCharacters.noto_or_system(true)
 	var p: String = "res://fonts/Orbitron.ttf"
 	if ResourceLoader.exists(p):
 		var ff: Resource = load(p)

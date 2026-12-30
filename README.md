@@ -5,6 +5,8 @@
 
 > **运行环境**：Godot **4.8-stable**（标准版，Windows）。克隆仓库后 `.godot/` 编辑器缓存不会随仓库分发，首次打开会自动重新导入。
 > **音频说明**：`audio/voice/` 的人声台词为自制游戏用合成配音（参考音色来自 BreezeBlue 音色库公开试听页，做法见 `VOICE_CAST.md`），仅供本机个人游玩，请勿单独对外分发或商用。
+>
+> **▶ 在线试玩（网页版）**：<https://aizenhi.github.io/ai-parkour/> —— 用同一份源码导出（Godot Web 导出，WebGL2），打开即玩；首次加载约 80 MB 资源，请稍候。
 
 ## 怎么玩
 
@@ -58,12 +60,14 @@ ai-parkour/
 │  ├─ track.gd           # 程序化赛道：11 块 30m 地块循环回收 + 5 种障碍布局 + Token + 起点/终点门
 │  ├─ ui.gd              # 全代码界面：选角台（6 卡 + 属性条 + CTA）、HUD（名次/进度条/计时/Token）、结算面板
 │  └─ sfx.gd             # 代码合成音效：倒计时/GO/跳/滑/吃币/撞击/冲线/点击（AudioStreamWAV PCM）
-└─ shots/                # 自动试玩截图（含 .gdignore，不参与打包）
-   ├─ 01~03_select_*.png  # 选角台（选中 Claude / Gemini / GLM）
-   ├─ 04_countdown.png    # 倒计时
-   ├─ 05~07_race_*.png    # 竞速前/中/后段
-   ├─ 08_result.png       # 冲线结算
-   └─ 09~10_back_to_select / restart.png
+├─ shots/                # 自动试玩截图（含 .gdignore，不参与打包）
+│  ├─ 01~03_select_*.png  # 选角台（选中 Claude / Gemini / GLM）
+│  ├─ 04_countdown.png    # 倒计时
+│  ├─ 05~07_race_*.png    # 竞速前/中/后段
+│  ├─ 08_result.png       # 冲线结算
+│  └─ 09~10_back_to_select / restart.png
+├─ fonts/                # 打包字体：Noto Sans SC（网页版中文显示）/ Orbitron / ZCOOL KuaiLe（均 OFL 开源）
+└─ build/                # 本地导出物（Web 版 build/web/，不入库，已发布在 gh-pages 分支）
 ```
 
 ## 开发 / 自测模式

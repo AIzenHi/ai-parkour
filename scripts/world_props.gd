@@ -50,11 +50,10 @@ func _load_font(path: String, weight: int) -> Font:
 			fv.base_font = res as Font
 			if weight > 0:
 				fv.variation_opentype = {2003265652: weight}
+			fv.fallbacks = [AiCharacters.noto_or_system(weight > 0)]
 			return fv
-	var sf := SystemFont.new()
-	sf.font_names = PackedStringArray(["Microsoft YaHei UI", "Arial Black", "Consolas"])
-	sf.font_weight = 800 if weight > 0 else 500
-	return sf
+	# 网页版没有系统字体：中文/缺字回退到打包的 Noto Sans SC（OFL）
+	return AiCharacters.noto_or_system(weight > 0)
 
 func _win_tex(seed_v: int, warm: bool) -> ImageTexture:
 	var img := Image.create(16, 24, false, Image.FORMAT_RGB8)

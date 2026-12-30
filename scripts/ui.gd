@@ -349,7 +349,13 @@ func _process(delta: float) -> void:
 
 # ---------------------------------------------------------------- 工具
 
-func _make_font(names: Array[String], weight: int) -> SystemFont:
+func _make_font(names: Array[String], weight: int) -> Font:
+	# 网页版没有系统字体：优先用打包进 res:// 的 Noto Sans SC（OFL）
+	var npath: String = "res://fonts/NotoSansSC-Bold.otf" if weight > 500 else "res://fonts/NotoSansSC-Regular.otf"
+	if ResourceLoader.exists(npath):
+		var nres: Resource = load(npath)
+		if nres is Font:
+			return nres as Font
 	var f := SystemFont.new()
 	f.font_names = PackedStringArray(names)
 	f.font_weight = weight

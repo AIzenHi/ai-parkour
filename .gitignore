@@ -12,3 +12,6 @@ share/
 *.tmp
 .DS_Store
 Thumbs.db
+
+# Godot export output (Web build is published on the gh-pages branch)
+build/

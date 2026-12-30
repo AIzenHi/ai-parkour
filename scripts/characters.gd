@@ -67,7 +67,7 @@ const ROSTER: Array[Dictionary] = [
 	},
 ]
 
-static var _mono_font: SystemFont = null
+static var _mono_font: Font = null
 
 static func get_roster(index: int) -> Dictionary:
 	return ROSTER[clampi(index, 0, ROSTER.size() - 1)]
@@ -85,11 +85,21 @@ static func stat_bars(r: Dictionary) -> Array[float]:
 		clampf((token - 0.90) / 0.40, 0.0, 1.0),
 	]
 
-static func mono_font() -> SystemFont:
+## 辅助字体：优先用打包进 res:// 的 Noto Sans SC（网页版无系统字体），找不到再退回 SystemFont。
+static func noto_or_system(bold: bool) -> Font:
+	var p: String = "res://fonts/NotoSansSC-Bold.otf" if bold else "res://fonts/NotoSansSC-Regular.otf"
+	if ResourceLoader.exists(p):
+		var res: Resource = load(p)
+		if res is Font:
+			return res as Font
+	var sf := SystemFont.new()
+	sf.font_names = PackedStringArray(["Consolas", "Cascadia Mono", "Courier New", "Microsoft YaHei UI"])
+	sf.font_weight = 700 if bold else 500
+	return sf
+
+static func mono_font() -> Font:
 	if _mono_font == null:
-		_mono_font = SystemFont.new()
-		_mono_font.font_names = PackedStringArray(["Consolas", "Cascadia Mono", "Courier New", "Microsoft YaHei UI"])
-		_mono_font.font_weight = 700
+		_mono_font = noto_or_system(true)
 	return _mono_font
 
 # ---------------------------------------------------------------- 材质与零件

@@ -3819,12 +3819,11 @@ func _podium_font() -> Font:
 				var fv := FontVariation.new()
 				fv.base_font = res as Font
 				fv.variation_opentype = {2003265652: 800}
+				fv.fallbacks = [AiCharacters.noto_or_system(true)]
 				_podium_font_cache = fv
 		if _podium_font_cache == null:
-			var sf := SystemFont.new()
-			sf.font_names = PackedStringArray(["Consolas", "Arial Black"])
-			sf.font_weight = 800
-			_podium_font_cache = sf
+			# 网页版没有系统字体：退回打包的 Noto Sans SC，再不行才用 SystemFont
+			_podium_font_cache = AiCharacters.noto_or_system(true)
 	return _podium_font_cache
 
 ## 3D 领奖台：终点后 9m 的金银铜三级台阶 + 前三名角色克隆 + 地台光环 + 背光光束。

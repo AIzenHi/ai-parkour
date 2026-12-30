@@ -112,6 +112,8 @@ func flash(pos: Vector3, color: Color, s0: float, s1: float, life: float = 0.22)
 func popup(pos: Vector3, text: String, color: Color, rise: float = 0.95, life: float = 0.68) -> void:
 	var l := Label3D.new()
 	l.text = text
+	# 飘字含中文（撞碎!/超车! 等）：显式用打包的 Noto Sans SC，避免网页版缺字/方框
+	l.font = AiCharacters.noto_or_system(true)
 	l.font_size = 96
 	l.pixel_size = 0.0056
 	l.modulate = color
